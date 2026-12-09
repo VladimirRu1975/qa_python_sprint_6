@@ -1,19 +1,27 @@
 import pytest
+import time
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.firefox.options import Options
+from selenium.webdriver.support.wait import WebDriverWait
 
 @pytest.fixture
 def driver():
-    # Настройки для стабильной работы Chrome
+    # Настройки для Firefox
     options = Options()
-    options.add_argument("--window-size=1920,1080")
+    # options.add_argument("--headless") # Раскомментируй, если захочешь запускать без окна
     
-    driver = webdriver.Chrome(options=options)
-    # Открываем главную страницу Самоката
+    driver = webdriver.Firefox(options=options)
+    driver.maximize_window()
     driver.get("https://qa-scooter.praktikum-services.ru/")
     
-    yield driver
+    # Пытаемся нажать кнопку "Принять" у куки-баннера (в Firefox она тоже может быть)
+    try:
+        from selenium.webdriver.common.by import By
+        driver.find_element(By.XPATH, "//button[text()='Принять']").click()
+    except Exception:
+        pass 
     
+    yield driver
     driver.quit()
     
     

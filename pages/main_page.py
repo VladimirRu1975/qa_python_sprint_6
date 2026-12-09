@@ -11,7 +11,11 @@ class MainPage(BasePage):
         
     @allure.step("Кликаем по нижней кнопке 'Заказать'")
     def click_order_button_bottom(self):
-        self.click_element(MainPageLocators.ORDER_BUTTON_BOTTOM)
+        # Находим кнопку
+        button = self.find_element(MainPageLocators.ORDER_BUTTON_BOTTOM)
+        # Скроллим до нее и кликаем через JS (обходит любые перекрытия)
+        self.driver.execute_script("arguments[0].scrollIntoView();", button)
+        self.driver.execute_script("arguments[0].click();", button)
 
     @allure.step("Кликаем по вопросу в FAQ номер {index}")
     def click_faq_question(self, index):
