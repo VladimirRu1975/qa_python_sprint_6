@@ -5,6 +5,11 @@ class MainPageLocators:
     ORDER_BUTTON_TOP = (By.XPATH, "//div[contains(@class, 'Header_Nav')]//button[text()='Заказать']")
     # Нижняя кнопка «Заказать» (внизу страницы)
     ORDER_BUTTON_BOTTOM = (By.XPATH, "//div[contains(@class, 'Home_FinishButton')]//button[text()='Заказать']")
+    
+     # Логотип Самоката
+    SCOOTER_LOGO = (By.XPATH, "//a[contains(@class, 'Header_Logo')]")
+    # Логотип Яндекса
+    YANDEX_LOGO = (By.XPATH, "//a[contains(@href, 'yandex')]")
 
 class FaqLocators:
     # Шаблоны для вопросов и ответов
@@ -16,10 +21,7 @@ class OrderPageLocators:
     NAME_INPUT = (By.XPATH, "//input[@placeholder='* Имя']")
     SURNAME_INPUT = (By.XPATH, "//input[@placeholder='* Фамилия']")
     ADDRESS_INPUT = (By.XPATH, "//input[@placeholder='* Адрес: куда привезти заказ']")
-    
-    # Именно input, чтобы можно было ввести текст
     METRO_INPUT = (By.XPATH, "//input[@placeholder='* Станция метро']")
-    
     PHONE_INPUT = (By.XPATH, "//input[@placeholder='* Телефон: на него позвонит курьер']")
     NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
 
@@ -29,10 +31,9 @@ class OrderPageLocators:
     RENTAL_PERIOD_OPTION = (By.XPATH, "//div[contains(@class, 'Dropdown-option') and text()='сутки']")
     COLOR_BLACK_CHECKBOX = (By.ID, "black")
     # Кнопка «Заказать» на втором шаге (ищем внутри формы)
-    SUBMIT_ORDER_BUTTON = (By.XPATH, "//div[contains(@class, 'Order_Buttons')]//button[text()='Заказать']")
+    SUBMIT_ORDER_BUTTON = (By.XPATH, "//button[contains(@class, 'Button_Middle__1CSJM') and text()='Заказать']")
 
     # --- Модальные окна ---
-    # Кнопка «Да» в модальном окне (ищем по вхождению текста)
     CONFIRM_ORDER_BUTTON = (By.XPATH, "//button[contains(text(), 'Да')]")
     ORDER_SUCCESS_MODAL = (By.XPATH, "//div[contains(text(), 'Заказ оформлен')]")
     
