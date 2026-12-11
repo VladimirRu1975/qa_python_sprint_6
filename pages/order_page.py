@@ -1,7 +1,6 @@
 import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from locators import OrderPageLocators
 
@@ -21,37 +20,24 @@ class OrderPage(BasePage):
 
     @allure.step("Выбираем станцию метро: {metro}")
     def fill_metro(self, metro):
-        # 1. Кликаем по полю, чтобы открыть список
         input_field = self.find_element(OrderPageLocators.METRO_INPUT)
         input_field.click()
-        
-        # 2. Вводим название станции
         input_field.send_keys(metro)
         
-        # 3. Ждем, пока список прогрузится (это займет до 5-6 секунд)
-        self.wait.until(
-            EC.presence_of_element_located((By.CLASS_NAME, "select-search__row"))
-        )
-        
-        # 4. САМОЕ ВАЖНОЕ: Нажимаем стрелочку ВНИЗ, чтобы выделить первую подсказку в списке
+        self.wait_for_element_visible((By.CLASS_NAME, "select-search__row"))
         input_field.send_keys(Keys.ARROW_DOWN)
-        
-        # 5. Нажимаем ENTER, чтобы подтвердить выбор. React это увидит!
         input_field.send_keys(Keys.ENTER)
         
-        # 6. Ждем, пока форма перестроится (исчезнут ошибки валидации)
-        # Это ожидание именно изменения состояния, а не просто времени
-        self.wait.until(
-            EC.invisibility_of_element_located((By.XPATH, "//div[contains(@class, 'Input_Error')]"))
-        )
+        self.wait_for_element_invisible((By.XPATH, "//div[contains(@class, 'Input_Error')]"))
 
     @allure.step("Заполняем телефон: {phone}")
     def fill_phone(self, phone):
-        self.send_keys(OrderPageLocators.PHONE_INPUT, phone)
+        phone_input = self.wait_for_element_visible(OrderPageLocators.PHONE_INPUT)
+        phone_input.send_keys(phone)
 
     @allure.step("Кликаем по кнопке 'Далее'")
     def click_next_button(self):
-        self.click_via_js(OrderPageLocators.NEXT_BUTTON)
+        self.click_element(OrderPageLocators.NEXT_BUTTON)
 
     @allure.step("Заполняем первый шаг формы заказа")
     def fill_first_step(self, name, surname, address, metro, phone):
@@ -61,9 +47,7 @@ class OrderPage(BasePage):
         self.fill_metro(metro)
         self.fill_phone(phone)
         self.click_next_button()
-        
-        # Ждем загрузки второго шага
-        self.wait.until(EC.presence_of_element_located(OrderPageLocators.DATE_INPUT))
+        self.wait_for_element_visible(OrderPageLocators.DATE_INPUT)
 
     @allure.step("Выбираем дату доставки: {date}")
     def fill_date(self, date):
@@ -82,27 +66,16 @@ class OrderPage(BasePage):
 
     @allure.step("Кликаем по кнопке 'Заказать'")
     def click_submit_order(self):
-        # Удаляем баннер
-        self.driver.execute_script("""
-            var banner = document.querySelector('.App_CookieConsent__1yUIN');
-            if (banner) banner.remove();
-        """)
-        
-        # Физический клик по кнопке
+        self.remove_cookie_banner()
         self.click_element(OrderPageLocators.SUBMIT_ORDER_BUTTON)
-        
-        # Ждем появления модалки
-        self.wait.until(EC.visibility_of_element_located(OrderPageLocators.CONFIRM_ORDER_BUTTON))
+        self.wait_for_element_visible(OrderPageLocators.CONFIRM_ORDER_BUTTON)
 
     @allure.step("Подтверждаем заказ (клик по 'Да')")
     def click_confirm_order(self):
-        button = self.find_element(OrderPageLocators.CONFIRM_ORDER_BUTTON)
-        self.driver.execute_script("arguments[0].click();", button)
+        self.click_via_js(OrderPageLocators.CONFIRM_ORDER_BUTTON)
 
     @allure.step("Проверяем, что заказ оформлен")
     def is_order_success_visible(self):
-        return self.wait.until(
-            EC.visibility_of_element_located(OrderPageLocators.ORDER_SUCCESS_MODAL)
-        ).is_displayed()
+        return self.wait_for_element_visible(OrderPageLocators.ORDER_SUCCESS_MODAL).is_displayed()
     
     

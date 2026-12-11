@@ -1,6 +1,8 @@
 import allure
+from helpers import remove_cookie_banner as remove_banner_js
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
 
 class BasePage:
     def __init__(self, driver):
@@ -26,17 +28,28 @@ class BasePage:
         element = self.wait.until(EC.visibility_of_element_located(locator))
         element.send_keys(text)
 
-    @allure.step("Удалить элемент из DOM: {locator}")
-    def remove_element_from_dom(self, locator):
-        try:
-            element = self.driver.find_element(*locator)
-            self.driver.execute_script("arguments[0].remove();", element)
-        except Exception:
-            pass
+    @allure.step("Ждать появления элемента: {locator}")
+    def wait_for_element_visible(self, locator):
+        return self.wait.until(EC.visibility_of_element_located(locator))
 
-    @allure.step("Скролл к элементу: {locator}")
-    def scroll_to_element(self, locator):
-        element = self.find_element(locator)
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+    @allure.step("Ждать исчезновения элемента: {locator}")
+    def wait_for_element_invisible(self, locator):
+        self.wait.until(EC.invisibility_of_element_located(locator))
+
+    @allure.step("Удалить куки-баннер")
+    def remove_cookie_banner(self):
+        remove_banner_js(self.driver)
+
+    @allure.step("Переключиться на новую вкладку")
+    def switch_to_new_window(self):
+        self.driver.switch_to.window(self.driver.window_handles[-1])
+
+    @allure.step("Получить текущий URL")
+    def get_current_url(self):
+        return self.driver.current_url
+
+    @allure.step("Ждать, пока URL содержит '{text}'")
+    def wait_for_url_contains(self, text):
+        self.wait.until(lambda d: text in d.current_url)
         
         
