@@ -23,11 +23,9 @@ class OrderPage(BasePage):
         input_field = self.find_element(OrderPageLocators.METRO_INPUT)
         input_field.click()
         input_field.send_keys(metro)
-        
         self.wait_for_element_visible((By.CLASS_NAME, "select-search__row"))
         input_field.send_keys(Keys.ARROW_DOWN)
         input_field.send_keys(Keys.ENTER)
-        
         self.wait_for_element_invisible((By.XPATH, "//div[contains(@class, 'Input_Error')]"))
 
     @allure.step("Заполняем телефон: {phone}")
@@ -77,5 +75,9 @@ class OrderPage(BasePage):
     @allure.step("Проверяем, что заказ оформлен")
     def is_order_success_visible(self):
         return self.wait_for_element_visible(OrderPageLocators.ORDER_SUCCESS_MODAL).is_displayed()
+
+    @allure.step("Проверяем, что открыта страница заказа")
+    def is_order_page_opened(self):
+        return self.wait_for_element_visible(OrderPageLocators.NAME_INPUT).is_displayed()
     
     

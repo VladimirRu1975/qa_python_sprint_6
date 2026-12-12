@@ -1,8 +1,6 @@
 import allure
-from helpers import remove_cookie_banner as remove_banner_js
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 
 class BasePage:
     def __init__(self, driver):
@@ -38,7 +36,10 @@ class BasePage:
 
     @allure.step("Удалить куки-баннер")
     def remove_cookie_banner(self):
-        remove_banner_js(self.driver)
+        self.driver.execute_script("""
+            var banner = document.querySelector('.App_CookieConsent__1yUIN');
+            if (banner) banner.remove();
+        """)
 
     @allure.step("Переключиться на новую вкладку")
     def switch_to_new_window(self):
