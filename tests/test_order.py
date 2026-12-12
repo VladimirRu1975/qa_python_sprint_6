@@ -19,7 +19,7 @@ class TestOrder:
         order_button_locator = MainPageLocators.ORDER_BUTTON_TOP if data["button_locator"] == "top" else MainPageLocators.ORDER_BUTTON_BOTTOM
 
         with allure.step(f"Нажимаем {button_name} кнопку 'Заказать'"):
-            main_page.click_via_js(order_button_locator)
+            main_page.click_order_button(order_button_locator)
 
         order_page.fill_first_step(
             name=data["name"],

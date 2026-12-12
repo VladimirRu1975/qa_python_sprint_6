@@ -1,12 +1,10 @@
 from selenium.webdriver.common.by import By
 
 class MainPageLocators:
-    # Верхняя кнопка «Заказать» (в шапке)
     ORDER_BUTTON_TOP = (By.XPATH, "//div[contains(@class, 'Header_Nav')]//button[text()='Заказать']")
-    # Нижняя кнопка «Заказать» (внизу страницы)
     ORDER_BUTTON_BOTTOM = (By.XPATH, "//div[contains(@class, 'Home_FinishButton')]//button[text()='Заказать']")
-    # Логотип Самоката (ссылка на главную)
-    SCOOTER_LOGO = (By.XPATH, "//a[contains(@class, 'Header_Logo')]")
+    # Логотип Самоката (ищем по классу LogoScooter)
+    SCOOTER_LOGO = (By.XPATH, "//a[contains(@class, 'Header_LogoScooter')]")
     # Логотип Яндекса
     YANDEX_LOGO = (By.XPATH, "//a[contains(@href, 'yandex')]")
 

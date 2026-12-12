@@ -1,6 +1,7 @@
 import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
 
 class BasePage:
     def __init__(self, driver):
@@ -33,13 +34,6 @@ class BasePage:
     @allure.step("Ждать исчезновения элемента: {locator}")
     def wait_for_element_invisible(self, locator):
         self.wait.until(EC.invisibility_of_element_located(locator))
-
-    @allure.step("Удалить куки-баннер")
-    def remove_cookie_banner(self):
-        self.driver.execute_script("""
-            var banner = document.querySelector('.App_CookieConsent__1yUIN');
-            if (banner) banner.remove();
-        """)
 
     @allure.step("Переключиться на новую вкладку")
     def switch_to_new_window(self):

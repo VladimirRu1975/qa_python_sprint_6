@@ -64,7 +64,6 @@ class OrderPage(BasePage):
 
     @allure.step("Кликаем по кнопке 'Заказать'")
     def click_submit_order(self):
-        self.remove_cookie_banner()
         self.click_element(OrderPageLocators.SUBMIT_ORDER_BUTTON)
         self.wait_for_element_visible(OrderPageLocators.CONFIRM_ORDER_BUTTON)
 
