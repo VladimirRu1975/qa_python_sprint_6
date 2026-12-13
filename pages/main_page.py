@@ -15,9 +15,13 @@ class MainPage(BasePage):
         answer_locator = (By.ID, FaqLocators.ANSWER_PANEL.format(index))
         return self.wait_for_element_visible(answer_locator).text
 
-    @allure.step("Кликаем по кнопке 'Заказать'")
-    def click_order_button(self, locator):
-        self.click_via_js(locator)
+    @allure.step("Кликаем по верхней кнопке 'Заказать'")
+    def click_order_button_top(self):
+        self.click_via_js(MainPageLocators.ORDER_BUTTON_TOP)
+
+    @allure.step("Кликаем по нижней кнопке 'Заказать'")
+    def click_order_button_bottom(self):
+        self.click_via_js(MainPageLocators.ORDER_BUTTON_BOTTOM)
 
     @allure.step("Кликаем по логотипу Самоката")
     def click_scooter_logo(self):

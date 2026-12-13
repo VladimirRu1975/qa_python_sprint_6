@@ -15,7 +15,8 @@ FAQ_EXPECTED_TEXTS = [
 # Данные для заказа (2 набора)
 ORDER_DATA = [
     {
-        "button_locator": "top",
+        "button_method": "click_order_button_top",
+        "button_name": "верхнюю",
         "name": "Иван",
         "surname": "Иванов",
         "address": "ул. Ленина, 1",
@@ -24,7 +25,8 @@ ORDER_DATA = [
         "date": "01.01.2024"
     },
     {
-        "button_locator": "bottom",
+        "button_method": "click_order_button_bottom",
+        "button_name": "нижнюю",
         "name": "Петр",
         "surname": "Петров",
         "address": "ул. Пушкина, 2",
@@ -33,3 +35,4 @@ ORDER_DATA = [
         "date": "02.02.2024"
     }
 ]
+
