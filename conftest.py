@@ -1,19 +1,14 @@
 import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.firefox.options import Options
 
 @pytest.fixture
 def driver():
-    # Настройки для стабильной работы Chrome
     options = Options()
-    options.add_argument("--window-size=1920,1080")
-    
-    driver = webdriver.Chrome(options=options)
-    # Открываем главную страницу Самоката
+    driver = webdriver.Firefox(options=options)
     driver.get("https://qa-scooter.praktikum-services.ru/")
-    
+    driver.maximize_window()
     yield driver
-    
     driver.quit()
     
     
